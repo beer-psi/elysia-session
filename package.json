@@ -1,0 +1,51 @@
+{
+    "name": "@beerpsi/elysia-session",
+    "description": "Session plugin for Elysia",
+    "version": "0.1.0",
+    "author": {
+        "name": "beerpsi",
+        "url": "https://github.com/beer-psi",
+        "email": "beerpsi@duck.com"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/beer-psi/elysia-session.git"
+    },
+    "main": "dist/cjs/index.cjs",
+    "module": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "type": "module",
+    "exports": {
+        "./package.json": "./package.json",
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js",
+            "require": "./dist/cjs/index.cjs"
+        },
+        "./store/bun": {
+            "types": "./dist/store/bun/index.d.ts",
+            "bun": "./dist/store/bun/index.js"
+        }
+    },
+    "bugs": "https://github.com/beer-psi/elysia-session/issues",
+    "homepage": "https://github.com/beer-psi/elysia-session",
+    "keywords": [
+        "elysia",
+        "session"
+    ],
+    "license": "MIT",
+    "scripts": {
+        "dev": "bun run --hot example/index.ts",
+        "build": "bun build.ts",
+        "test": "bun test",
+        "release": "pnpm build && pnpm test && pnpm publish --access public"
+    },
+    "devDependencies": {
+        "@types/bun": "latest",
+        "tsup": "^8.5.0",
+        "typescript": "^5"
+    },
+    "peerDependencies": {
+        "elysia": "^1.4.15"
+    }
+}
